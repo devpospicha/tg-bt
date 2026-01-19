@@ -1,0 +1,54 @@
+database:
+  database:
+  host: 194.233.95.128
+  username: postgres
+  password: GzWNAAfEwAtnBSnb
+  name: db_enterprise
+  port: 5432
+  driver: postgres
+redis:
+  host: 194.233.95.128
+  port: 6379
+  password: redis@password
+secret_key: uhbi49y823ry78923ijrgu803289u3ui23
+RabbitMQURL: "amqp://admin:admin@pwd@194.233.95.128:5672/"
+
+service:
+  port: 8060
+  timeZone: "Asia/Phnom_Penh"
+  logPtah: "logs/service-snap.log"
+  http: true
+  rabbitmq: false
+
+minio:
+  Endpoint: "194.233.95.128:9000"
+  AccessKeyID: "LDkJvmxsLZVg0PgbX1an"
+  SecretAccessKey: "u24eGV04RcwPVss8iJ6GzTaunV867dwBwUxGf5qt"
+  UseSSL: false
+  #25M
+  MaxFileSize: 25485760
+  Domain: "http://194.233.95.128:9000"
+
+telegram:
+  status: true
+  account:
+    - name: "968869244"
+      status: true
+      phoneNumber: "+855968869244"
+      apiHash: "6aaac91c7cd6e2600d374baddee42167"
+      appID: 12571772
+      sessionFile: "sessions/968869244.session"
+      debug: true
+  incomebot:
+    - name: "maya_attendance_bot"
+      status: true
+  alertbot:
+    - name: "Getways_bot"
+      status: false
+      debug: false
+      token: "1770004859:AAG99DVsob2J7iylFimaBNXMH341UAiSA3o"
+      groupId: -4624244064
+      back_button: true
+  timesetting:
+    - checkin:
+      checkout:

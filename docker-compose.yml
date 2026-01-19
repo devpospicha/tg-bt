@@ -1,0 +1,39 @@
+x-common-variables: &common-env
+  TAG: 20241004-UAT-01
+  REGISTRY: registry.gitlab.com/infor-group/infor-services
+
+services:
+  nginx:
+    image: nginx:alpine
+    container_name: nginx-server
+    environment:
+      - TZ=Asia/Phnom_Penh
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf
+    depends_on:
+      - server
+    networks:
+      - app-network
+
+  server:
+    build:
+      context: ./server
+    image: "${REGISTRY}/service:${TAG}"
+    restart: always
+    hostname: service
+    container_name: service
+    environment:
+      - TZ=Asia/Phnom_Penh
+    volumes:
+      - ./config.yml:/app/config/config.yml
+    ports:
+      - "8020:80" # Api
+      - "50051:50051" #GRPC
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge

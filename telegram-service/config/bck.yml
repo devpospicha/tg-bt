@@ -1,0 +1,30 @@
+- name: "77378141"
+  status: false
+  apiHash: "af1af0f4b7730cd7a056fcbc1f079c57"
+  appID: 23978150
+  phoneNumber: "+85577378141"
+  sessionFile: "sessions/77378141.session"
+  debug: true
+- name: "14230432"
+  status: false
+  apiHash: "2e12810742e5c11a6af3ba1b6001a849"
+  appID: 26859265
+  phoneNumber: "+85514230432"
+  sessionFile: "sessions/14230432.session"
+  debug: true
+
+- name: "763850859"
+  status: false
+  apiHash: "07caa6dd4ac0ecdccd8ac46e46e99208"
+  appID: 26093574
+  phoneNumber: "+855763850859"
+  sessionFile: "sessions/763850859.session"
+  debug: true
+
+- name: "769939896"
+  status: true
+  apiHash: "9a740f9f603e4aa492534d57a17323b5"
+  appID: 29717705
+  phoneNumber: "+855769939896"
+  sessionFile: "sessions/769939896.session"
+  debug: true

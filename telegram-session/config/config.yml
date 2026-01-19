@@ -1,0 +1,30 @@
+database:
+  host: 194.233.95.128
+  username: postgres
+  password: GzWNAAfEwAtnBSnb
+  name: imanager_db
+  port: 5432
+  driver: postgres
+  status: false
+redis:
+  host: localhost
+  port: 6379
+  password: 123456
+  status: false
+secret_key: uhbi49y823ry78923ijrgu803289u3ui23
+RabbitMQURL: "amqp://admin:123@192.168.50.102:5672/"
+service:
+  port: 3030
+  http: true
+  rabbitmq: false
+telegram:
+  status: true
+  delay: 2
+  account:
+    - name: "765163282"
+      status: false
+      apiHash: "7cc57fe526223f5c1e07f42fc562973e"
+      appID: 26532802
+      phoneNumber: "+855765163282"
+      sessionFile: "sessions/765163282.session"
+      debug: true

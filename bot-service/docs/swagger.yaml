@@ -1,0 +1,775 @@
+definitions:
+  dtos.CreateSaleDTO:
+    properties:
+      cashier:
+        type: string
+      checkOn:
+        type: string
+      companyId:
+        type: integer
+      customer:
+        type: string
+      exchange:
+        type: string
+      invoiceType:
+        type: string
+      payDate:
+        type: string
+      payMethod:
+        type: string
+      remark:
+        type: string
+      saleOn:
+        type: string
+      shift:
+        type: string
+      table:
+        type: string
+      ticketOn:
+        type: string
+    required:
+    - cashier
+    - companyId
+    - invoiceType
+    - payMethod
+    - saleOn
+    - shift
+    - table
+    type: object
+  dtos.CreateSaleDetailDTO:
+    properties:
+      companyId:
+        type: integer
+      invoiceId:
+        type: integer
+      itemsId:
+        type: integer
+      itemsName:
+        type: string
+      orderBy:
+        type: string
+      orderNote:
+        type: string
+      price:
+        minimum: 0
+        type: number
+      qty:
+        minimum: 0
+        type: number
+    required:
+    - companyId
+    - invoiceId
+    - itemsId
+    - itemsName
+    - price
+    - qty
+    type: object
+  dtos.CreateSaleDetailResponseDTO:
+    properties:
+      companyId:
+        type: integer
+      cost:
+        type: number
+      createdAt:
+        type: string
+      discountAmt:
+        type: number
+      discountPer:
+        type: number
+      id:
+        type: integer
+      invoiceId:
+        type: integer
+      itemsId:
+        type: integer
+      itemsName:
+        type: string
+      orderBy:
+        type: string
+      orderNote:
+        type: string
+      price:
+        type: number
+      qty:
+        type: number
+      subAmount:
+        type: number
+      totalAmount:
+        type: number
+      uuid:
+        type: string
+    type: object
+  dtos.CreateSaleResponseDTO:
+    properties:
+      cashier:
+        type: string
+      checkOn:
+        type: string
+      companyId:
+        type: integer
+      createdAt:
+        type: string
+      customer:
+        type: string
+      exchange:
+        type: string
+      id:
+        type: integer
+      invoice:
+        type: string
+      invoiceType:
+        type: string
+      payDate:
+        type: string
+      payMethod:
+        type: string
+      remark:
+        type: string
+      saleOn:
+        type: string
+      shift:
+        type: string
+      table:
+        type: string
+      ticketOn:
+        type: string
+      uuid:
+        type: string
+    type: object
+  dtos.SaleDetailDTO:
+    properties:
+      companyId:
+        type: integer
+      cost:
+        type: number
+      createdAt:
+        type: string
+      discountAmt:
+        type: number
+      discountPer:
+        type: number
+      id:
+        type: integer
+      invoiceId:
+        type: integer
+      isDeleted:
+        type: boolean
+      itemsId:
+        type: integer
+      itemsName:
+        type: string
+      orderBy:
+        type: string
+      orderNote:
+        type: string
+      price:
+        type: number
+      qty:
+        type: number
+      subAmount:
+        type: number
+      totalAmount:
+        type: number
+      updatedAt:
+        type: string
+      uuid:
+        type: string
+    type: object
+  dtos.SalesDTO:
+    properties:
+      cashier:
+        type: string
+      checkOn:
+        type: string
+      companyId:
+        type: integer
+      createdAt:
+        type: string
+      customer:
+        type: string
+      discount:
+        type: number
+      exchange:
+        type: string
+      grandTotal:
+        type: number
+      id:
+        type: integer
+      invoice:
+        type: string
+      invoiceType:
+        type: string
+      isVoid:
+        type: boolean
+      payAmount:
+        type: number
+      payDate:
+        type: string
+      payMethod:
+        type: string
+      remark:
+        type: string
+      saleOn:
+        type: string
+      shift:
+        type: string
+      subTotal:
+        type: number
+      table:
+        type: string
+      tax:
+        type: number
+      ticketOn:
+        type: string
+      tipAmount:
+        type: number
+      updatedAt:
+        type: string
+      uuid:
+        type: string
+    type: object
+  dtos.UpdateSaleDTO:
+    properties:
+      cashier:
+        type: string
+      checkOn:
+        type: string
+      companyId:
+        type: integer
+      customer:
+        type: string
+      discount:
+        type: number
+      exchange:
+        type: string
+      grandTotal:
+        type: number
+      id:
+        description: ID is required to identify the record to update
+        type: integer
+      invoice:
+        type: string
+      invoiceType:
+        type: string
+      isVoid:
+        type: boolean
+      payAmount:
+        type: number
+      payDate:
+        type: string
+      payMethod:
+        type: string
+      remark:
+        type: string
+      saleOn:
+        type: string
+      shift:
+        type: string
+      subTotal:
+        type: number
+      table:
+        type: string
+      tax:
+        type: number
+      ticketOn:
+        type: string
+      tipAmount:
+        type: number
+    required:
+    - id
+    type: object
+  dtos.UpdateSaleDetailDTO:
+    properties:
+      companyId:
+        type: integer
+      cost:
+        type: number
+      discountAmt:
+        type: number
+      discountPer:
+        type: number
+      id:
+        description: ID is required to identify the record
+        type: integer
+      invoiceId:
+        type: integer
+      isDeleted:
+        type: boolean
+      itemsId:
+        type: integer
+      itemsName:
+        type: string
+      orderBy:
+        type: string
+      orderNote:
+        type: string
+      price:
+        type: number
+      qty:
+        type: number
+      subAmount:
+        type: number
+      totalAmount:
+        type: number
+    required:
+    - id
+    type: object
+  dtos.UpdateSaleDetailResponseDTO:
+    properties:
+      companyId:
+        type: integer
+      cost:
+        type: number
+      discountAmt:
+        type: number
+      discountPer:
+        type: number
+      id:
+        type: integer
+      invoiceId:
+        type: integer
+      isDeleted:
+        type: boolean
+      itemsId:
+        type: integer
+      itemsName:
+        type: string
+      orderBy:
+        type: string
+      orderNote:
+        type: string
+      price:
+        type: number
+      qty:
+        type: number
+      subAmount:
+        type: number
+      totalAmount:
+        type: number
+      updatedAt:
+        type: string
+      uuid:
+        type: string
+    type: object
+  dtos.UpdateSaleResponseDTO:
+    properties:
+      cashier:
+        type: string
+      checkOn:
+        type: string
+      companyId:
+        type: integer
+      customer:
+        type: string
+      discount:
+        type: number
+      exchange:
+        type: string
+      grandTotal:
+        type: number
+      id:
+        type: integer
+      invoice:
+        type: string
+      invoiceType:
+        type: string
+      isVoid:
+        type: boolean
+      payAmount:
+        type: number
+      payDate:
+        type: string
+      payMethod:
+        type: string
+      remark:
+        type: string
+      saleOn:
+        type: string
+      shift:
+        type: string
+      subTotal:
+        type: number
+      table:
+        type: string
+      tax:
+        type: number
+      ticketOn:
+        type: string
+      tipAmount:
+        type: number
+      updatedAt:
+        type: string
+      uuid:
+        type: string
+    type: object
+  utils.ErrorResponseDTO:
+    properties:
+      errors:
+        description: Optional, for detailed validation errors
+      message:
+        type: string
+      status:
+        type: integer
+    type: object
+  utils.Meta:
+    properties:
+      lastPage:
+        type: integer
+      page:
+        type: integer
+      total:
+        type: integer
+    type: object
+  utils.PaginationResponse:
+    properties:
+      data: {}
+      message:
+        type: string
+      meta:
+        $ref: '#/definitions/utils.Meta'
+      status:
+        type: integer
+    type: object
+info:
+  contact: {}
+paths:
+  /sales:
+    get:
+      consumes:
+      - application/json
+      description: Get a list of sales records with pagination and fuzzy search
+      parameters:
+      - default: 1
+        description: 'Page number for pagination (default: 1)'
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: 'Number of records per page (default: 10)'
+        in: query
+        name: limit
+        type: integer
+      - description: Search query for invoice, customer, cashier, table, or invoice
+          type
+        in: query
+        name: query
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Successfully retrieved sales list
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.PaginationResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dtos.SalesDTO'
+                  type: array
+              type: object
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseDTO'
+      summary: Get all sales records
+      tags:
+      - Sales
+    post:
+      consumes:
+      - application/json
+      description: Create a new sales record with initial details. Amounts will be
+        calculated based on sale details.
+      parameters:
+      - description: Sales creation details
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dtos.CreateSaleDTO'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Successfully created sales record
+          schema:
+            $ref: '#/definitions/dtos.CreateSaleResponseDTO'
+        "400":
+          description: Invalid request payload or validation error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseDTO'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseDTO'
+      summary: Create a new sales record
+      tags:
+      - Sales
+    put:
+      consumes:
+      - application/json
+      description: Update an existing sales record by ID with provided details. Use
+        pointers for optional fields.
+      parameters:
+      - description: Sales update details
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dtos.UpdateSaleDTO'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Successfully updated sales record
+          schema:
+            $ref: '#/definitions/dtos.UpdateSaleResponseDTO'
+        "400":
+          description: Invalid request payload or validation error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseDTO'
+        "404":
+          description: Sales record not found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseDTO'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseDTO'
+      summary: Update an existing sales record
+      tags:
+      - Sales
+  /sales-details:
+    post:
+      consumes:
+      - application/json
+      description: Creates a new line item (sale detail) for an existing sales invoice
+        and recalculates invoice totals.
+      parameters:
+      - description: Sale detail creation details
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dtos.CreateSaleDetailDTO'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Successfully added new sale detail
+          schema:
+            $ref: '#/definitions/dtos.CreateSaleDetailResponseDTO'
+        "400":
+          description: Invalid request payload or validation error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseDTO'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseDTO'
+      summary: Add a new sale detail to an invoice
+      tags:
+      - SaleDetails
+    put:
+      consumes:
+      - application/json
+      description: Update an existing sale detail by ID. Recalculates invoice totals.
+      parameters:
+      - description: Sale detail update details
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dtos.UpdateSaleDetailDTO'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Successfully updated sale detail
+          schema:
+            $ref: '#/definitions/dtos.UpdateSaleDetailResponseDTO'
+        "400":
+          description: Invalid request payload or validation error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseDTO'
+        "404":
+          description: Sale detail not found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseDTO'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseDTO'
+      summary: Update an existing sale detail
+      tags:
+      - SaleDetails
+  /sales-details/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Soft delete a sale detail record by its ID and recalculate invoice
+        totals.
+      parameters:
+      - description: Sale Detail ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Successfully soft deleted sale detail
+          schema:
+            properties:
+              deleted:
+                type: boolean
+            type: object
+        "400":
+          description: Invalid ID parameter
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseDTO'
+        "404":
+          description: Sale detail not found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseDTO'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseDTO'
+      summary: Delete a sale detail
+      tags:
+      - SaleDetails
+    get:
+      consumes:
+      - application/json
+      description: Get a single sale detail record by its unique ID
+      parameters:
+      - description: Sale Detail ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Successfully retrieved sale detail record
+          schema:
+            $ref: '#/definitions/dtos.SaleDetailDTO'
+        "400":
+          description: Invalid ID parameter
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseDTO'
+        "404":
+          description: Sale detail record not found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseDTO'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseDTO'
+      summary: Get a sale detail record by ID
+      tags:
+      - SaleDetails
+  /sales/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Soft delete a sales record by its ID (marks as void)
+      parameters:
+      - description: Sales ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Successfully soft deleted sales record
+          schema:
+            properties:
+              deleted:
+                type: boolean
+            type: object
+        "400":
+          description: Invalid ID parameter
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseDTO'
+        "404":
+          description: Sales record not found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseDTO'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseDTO'
+      summary: Delete a sales record
+      tags:
+      - Sales
+    get:
+      consumes:
+      - application/json
+      description: Get a sales record by its unique ID
+      parameters:
+      - description: Sales ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Successfully retrieved sales record
+          schema:
+            $ref: '#/definitions/dtos.SalesDTO'
+        "400":
+          description: Invalid ID parameter
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseDTO'
+        "404":
+          description: Sales record not found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseDTO'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseDTO'
+      summary: Get a sales record by ID
+      tags:
+      - Sales
+  /sales/{invoiceId}/details:
+    get:
+      consumes:
+      - application/json
+      description: Get a list of all active sale detail records associated with a
+        given Invoice ID
+      parameters:
+      - description: Invoice ID
+        in: path
+        name: invoiceId
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Successfully retrieved sale details for invoice
+          schema:
+            items:
+              $ref: '#/definitions/dtos.SaleDetailDTO'
+            type: array
+        "400":
+          description: Invalid Invoice ID parameter
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseDTO'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseDTO'
+      summary: Get all sale details for a specific invoice
+      tags:
+      - SaleDetails
+swagger: "2.0"
